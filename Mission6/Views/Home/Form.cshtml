@@ -1,11 +1,17 @@
-@model Form
+@model Movies
 
 <h1>Add a Movie</h1>
 <div asp-validation-summary="All"></div>
 <form method="post">
-    <label asp-for="Category">Category</label>
-    <input asp-for="Category"/>
-    <span asp-validation-for="Category"></span>
+    <label asp-for="Categories">Major:</label>
+    <select asp-for="CategoryId">
+        <option value="">Select a Major</option>
+        @foreach (Categories m in ViewBag.Majors)
+        {
+            <option value="@m.CategoryId">@m.CategoryName</option>
+        }
+    </select>
+    <span asp-validation-for="Categories"></span>
     <br/>
     <label asp-for="Title">Title</label>
     <input asp-for="Title"/>

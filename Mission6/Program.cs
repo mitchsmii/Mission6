@@ -7,9 +7,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddDbContext<FormContext>(options =>
+builder.Services.AddDbContext<MoviesContext>(options =>
 {
-    options.UseSqlite(builder.Configuration["ConnectionStrings:FormConnection"]);
+    options.UseSqlite(builder.Configuration["ConnectionStrings:MoviesConnection"]);
 });
 var app = builder.Build();
 
@@ -32,21 +32,5 @@ app.MapControllerRoute(
         name: "default",
         pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
-// Ensure database is created and seed with 3 movies if empty (assignment requirement)
-using (var scope = app.Services.CreateScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<FormContext>();
-    db.Database.EnsureCreated();
-    if (!db.Form.Any())
-    {
-        db.Form.AddRange(
-            new Form { Category = "Action/Adventure", Title = "The Dark Knight", Year = 2008, Director = "Christopher Nolan", Rating = "PG-13" },
-            new Form { Category = "Drama", Title = "Shawshank Redemption", Year = 1994, Director = "Frank Darabont", Rating = "R" },
-            new Form { Category = "Sci-Fi", Title = "Inception", Year = 2010, Director = "Christopher Nolan", Rating = "PG-13" }
-        );
-        db.SaveChanges();
-    }
-}
 
 app.Run();
